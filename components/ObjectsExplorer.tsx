@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { models3d, objectTabs, toPersianDigits } from "@/lib/data";
 import { BLUR_DATA_URL, imageOf } from "@/lib/images";
 import { getAiKeyword, matchesAiKeyword } from "@/lib/keywords";
+import { downloadModel } from "@/lib/model-download";
 import type { FilterOption, Model3D, ObjectCategory } from "@/lib/types";
 import { IconCheck, IconCube, IconDownload, IconSearch, IconSliders, IconSparkles } from "./Icons";
 import Modal from "./Modal";
@@ -30,13 +31,19 @@ const PER_PAGE = 6;
 interface ObjectsExplorerProps {
   /** Active AI keyword (`?tag=`) resolved by the server page. */
   tag?: string | null;
+  /**
+   * Catalogue resolved on the server: uploaded objects first, then the curated
+   * list. Defaults to the static `models3d` for backwards compatibility.
+   */
+  models?: Model3D[];
 }
 
 /** Interactive 3D-object marketplace: tabs, live search, sorting, pager, modal. */
-export default function ObjectsExplorer({ tag = null }: ObjectsExplorerProps) {
+export default function ObjectsExplorer({ tag = null, models }: ObjectsExplorerProps) {
   const router = useRouter();
   const pathname = usePathname();
   const keyword = getAiKeyword(tag);
+  const library = models ?? models3d;
   const [tab, setTab] = useState<TabId>("all");
   const [sort, setSort] = useState<SortId>("popular");
   const [query, setQuery] = useState("");
@@ -63,17 +70,17 @@ export default function ObjectsExplorer({ tag = null }: ObjectsExplorerProps) {
   };
 
   const counts = useMemo(() => {
-    const map: Record<TabId, number> = { all: models3d.length, interior: 0, exterior: 0, furniture: 0 };
-    models3d.forEach((model) => {
+    const map: Record<TabId, number> = { all: library.length, interior: 0, exterior: 0, furniture: 0 };
+    library.forEach((model) => {
       map[model.category] += 1;
     });
     return map;
-  }, []);
+  }, [library]);
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
 
-    const list = models3d.filter((model) => {
+    const list = library.filter((model) => {
       const matchesTab = tab === "all" || model.category === tab;
       if (!matchesTab) return false;
 
@@ -97,7 +104,7 @@ export default function ObjectsExplorer({ tag = null }: ObjectsExplorerProps) {
     const sorted = [...list];
     switch (sort) {
       case "newest":
-        sorted.sort((a, b) => b.id.localeCompare(a.id));
+        sorted.sort((a, b) => (b.uploadedAt ?? b.id).localeCompare(a.uploadedAt ?? a.id));
         break;
       case "cheap":
         sorted.sort((a, b) => a.price - b.price || b.rating - a.rating);
@@ -109,7 +116,7 @@ export default function ObjectsExplorer({ tag = null }: ObjectsExplorerProps) {
         sorted.sort((a, b) => b.downloads - a.downloads || b.rating - a.rating);
     }
     return sorted;
-  }, [tab, query, sort, tag]);
+  }, [tab, query, sort, tag, library]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const currentPage = Math.min(page, totalPages);
@@ -123,16 +130,15 @@ export default function ObjectsExplorer({ tag = null }: ObjectsExplorerProps) {
   };
 
   const handleDownload = (model: Model3D) => {
+    const started = downloadModel(model);
+
+    if (!started) {
+      notify(`فایل «${model.title}» هنوز برای دانلود بارگذاری نشده است`);
+      return;
+    }
+
     setDownloaded((previous) => (previous.includes(model.id) ? previous : [...previous, model.id]));
     notify(`دانلود «${model.title}» آغاز شد (${model.format})`);
-
-    const anchor = document.createElement("a");
-    anchor.href = imageOf(model.id);
-    anchor.download = `lumens-${model.id}.svg`;
-    anchor.rel = "noopener";
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
   };
 
   return (
@@ -277,12 +283,13 @@ export default function ObjectsExplorer({ tag = null }: ObjectsExplorerProps) {
           <div className="grid gap-6">
             <div className="render-frame aspect-[4/3]">
               <Image
-                src={imageOf(active.id)}
+                src={active.thumbnailUrl ?? imageOf(active.id)}
                 alt={`رندر ${active.title}`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 placeholder="blur"
                 blurDataURL={BLUR_DATA_URL}
+                unoptimized={Boolean(active.thumbnailUrl)}
                 className="object-cover"
               />
             </div>
@@ -320,7 +327,17 @@ export default function ObjectsExplorer({ tag = null }: ObjectsExplorerProps) {
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <button type="button" onClick={() => handleDownload(active)} className="btn-primary">
+                <button
+                  type="button"
+                  onClick={() => handleDownload(active)}
+                  disabled={!active.downloadUrl}
+                  title={
+                    active.downloadUrl
+                      ? "دانلود فایل سه‌بعدی"
+                      : "فایل این آبجکت هنوز آپلود نشده است"
+                  }
+                  className="btn-primary disabled:cursor-not-allowed disabled:opacity-50"
+                >
                   {downloaded.includes(active.id) ? (
                     <IconCheck className="h-4 w-4" />
                   ) : (

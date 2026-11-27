@@ -1,0 +1,54 @@
+[data-bps-llm-scan-detection] {
+	outline-offset: 3px !important;
+	border-radius: 1px !important;
+	margin: 5px !important;
+	display: inherit;
+}
+
+[data-bps-llm-scan-detection="bad"] {
+	outline: 2px solid #de342b !important;
+}
+
+[data-bps-llm-scan-detection="warn"] {
+	outline: 2px solid #fbbf01 !important;
+}
+
+[data-bps-llm-scan-detection][data-bps-llm-scan-icon-side="right"][data-bps-llm-scan-icon-position="outside"] {
+	border-top-right-radius: 0 !important;
+	border-bottom-right-radius: 1px !important;
+}
+
+[data-bps-llm-scan-detection][data-bps-llm-scan-icon-side="right"][data-bps-llm-scan-icon-position="outside"][data-bps-llm-scan-icon-height-match] {
+	border-bottom-right-radius: 0 !important;
+}
+
+[data-bps-llm-scan-detection][data-bps-llm-scan-icon-side="right"][data-bps-llm-scan-icon-position="inside"] {
+	border-top-right-radius: 1px !important;
+}
+
+[data-bps-llm-scan-detection][data-bps-llm-scan-icon-side="right"][data-bps-llm-scan-icon-position="inside"][data-bps-llm-scan-icon-height-match] {
+	border-bottom-right-radius: 1px !important;
+}
+
+[data-bps-llm-scan-detection][data-bps-llm-scan-icon-side="left"][data-bps-llm-scan-icon-position="outside"] {
+	border-top-left-radius: 0 !important;
+	border-bottom-left-radius: 1px !important;
+}
+
+[data-bps-llm-scan-detection][data-bps-llm-scan-icon-side="left"][data-bps-llm-scan-icon-position="outside"][data-bps-llm-scan-icon-height-match] {
+	border-bottom-left-radius: 0 !important;
+}
+
+[data-bps-llm-scan-detection][data-bps-llm-scan-icon-side="left"][data-bps-llm-scan-icon-position="inside"] {
+	border-top-left-radius: 1px !important;
+}
+
+[data-bps-llm-scan-detection][data-bps-llm-scan-icon-side="left"][data-bps-llm-scan-icon-position="inside"][data-bps-llm-scan-icon-height-match] {
+	border-bottom-left-radius: 1px !important;
+}
+
+.detection-mark {
+	display: block !important;
+	width: 0px;
+	height: 0px;
+}

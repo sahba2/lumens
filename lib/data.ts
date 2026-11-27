@@ -841,6 +841,7 @@ export const allCourses: Course[] = [...courses, ...moreCourses];
 export const models3d: Model3D[] = [
   {
     id: "o-01",
+    downloadUrl: "https://pz25988.parspack.net/o-01.zip",
     title: "مبل مینیمال مدولار «آرکا»",
     category: "furniture",
     categoryLabel: "مبلمان",
@@ -860,6 +861,7 @@ export const models3d: Model3D[] = [
   },
   {
     id: "o-02",
+    downloadUrl: "https://pz25988.parspack.net/o-02.zip",
     title: "صندلی ناهارخوری «لومن»",
     category: "furniture",
     categoryLabel: "مبلمان",
@@ -879,6 +881,7 @@ export const models3d: Model3D[] = [
   },
   {
     id: "o-03",
+    downloadUrl: "https://pz25988.parspack.net/o-03.zip",
     title: "مجموعه نورپردازی ریل «کانال»",
     category: "furniture",
     categoryLabel: "مبلمان",

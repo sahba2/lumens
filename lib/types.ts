@@ -6,6 +6,45 @@
 
 export type ObjectCategory = "interior" | "exterior" | "furniture";
 
+/** Display categories of the `/objects` archive (independent of the storage category). */
+export type ArchiveCategory =
+  | "furniture"
+  | "lighting"
+  | "decor"
+  | "kitchen"
+  | "bathroom"
+  | "plants"
+  | "doors-windows"
+  | "office"
+  | "outdoor";
+
+export type ObjectAccessType = "free" | "premium";
+
+/** One record of the `/objects` archive (curated sample data or a normalised upload). */
+export interface ArchiveObject {
+  id: string;
+  slug: string;
+  title: string;
+  englishTitle: string;
+  category: ArchiveCategory;
+  software: string[];
+  renderer: string[];
+  formats: string[];
+  accessType: ObjectAccessType;
+  /** Local preview artwork or the uploaded thumbnail URL. */
+  image: string;
+  description: string;
+  /** Display string, e.g. «۱۸ MB». */
+  fileSize: string;
+  /** ISO date (YYYY-MM-DD). */
+  uploadDate: string;
+  tags: string[];
+  /** Popularity counter used by the «محبوب‌ترین» sort. */
+  downloads: number;
+  /** Real archive endpoint; missing for demo items without a file. */
+  downloadUrl?: string;
+}
+
 export type CourseCategory =
   | "ai-design"
   | "prompt"
@@ -55,6 +94,19 @@ export type Palette = [string, string];
 
 export interface Model3D {
   id: string;
+  /**
+   * Download URL of the **original** model archive (zip/rar/fbx/...).
+   * Never points at the preview image; `downloadModel()` refuses empty values.
+   */
+  downloadUrl?: string;
+  /** Public URL of the uploaded preview image (falls back to generated art). */
+  thumbnailUrl?: string;
+  /** Exact size of the model archive in bytes (0/undefined for curated items). */
+  fileSizeBytes?: number;
+  /** Storage key of the original file (Supabase path or local key). */
+  storagePath?: string;
+  /** ISO timestamp of the upload; `updated` stays the Persian display string. */
+  uploadedAt?: string;
   title: string;
   category: ObjectCategory;
   categoryLabel: string;

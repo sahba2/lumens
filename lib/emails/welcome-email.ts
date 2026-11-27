@@ -31,11 +31,11 @@ export interface RenderedEmail {
 }
 
 /** Brand palette - mirrors `tailwind.config.ts` so e-mail and site match. */
-const INK = "#0a0a0a";
-const INK_CARD = "#111116";
+const INK = "#1F1B18";
+const INK_CARD = "#2D2622";
 const INK_LINE = "#26262e";
-const GOLD = "#d4af37";
-const GOLD_LIGHT = "#f2e2a8";
+const GOLD = "#D48C65";
+const GOLD_LIGHT = "#EBC3A4";
 const GOLD_DEEP = "#8a6b18";
 const TEXT = "#f4f4f5";
 const MUTED = "#a1a1aa";
@@ -280,7 +280,7 @@ export function buildWelcomeEmail(input: WelcomeEmailInput): RenderedEmail {
 
           <tr>
             <td style="padding:26px 32px 34px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0d0d12;border:1px solid ${INK_LINE};border-radius:16px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#2D2622;border:1px solid ${INK_LINE};border-radius:16px;">
                 <tr>
                   <td align="center" style="padding:18px;">
                     <p style="margin:0;font-family:${FONT_STACK};font-size:11px;line-height:1.9;color:#71717a;">

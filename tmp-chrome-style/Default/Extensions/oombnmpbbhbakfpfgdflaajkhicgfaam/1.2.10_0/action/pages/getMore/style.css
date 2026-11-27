@@ -1,0 +1,44 @@
+:root {
+    --blue: #187daf;
+    --green: #168b8f;
+    --website-security-inspector-icon-fill: var(--green);
+    --ai-conversation-security-icon-fill: var(--green);
+}
+
+.header__title {
+    max-width: 873px;
+}
+
+.main-content {
+    flex: 1;
+    margin-top: 46px;
+}
+
+.allow-access-section {
+    margin-bottom: 69px;
+}
+
+.features-section {
+    display: flex;
+    flex-direction: column;
+    gap: 115px;
+    margin-bottom: 120px;
+}
+
+@media screen and (max-width: 1979px) {
+    .main-content {
+        margin-top: 64px;
+    }
+}
+
+@media screen and (max-width: 1279px) {
+    .main-content {
+        margin-top: 58.5px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .main-content {
+        margin-top: 37.5px;
+    }
+}

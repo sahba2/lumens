@@ -898,7 +898,7 @@ export default function EngineModal({ open, initialPrompt = "", onClose }: Engin
                 {status === "rendering" ? <ProgressRail stage={stage === 3 ? 3 : 2} /> : null}
 
                 {status === "rendering" ? (
-                  <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0a]">
+                  <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#1F1B18]">
                     <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-white/[0.07] via-white/[0.03] to-transparent">
                       <span className="pointer-events-none absolute inset-0 animate-shimmer bg-gradient-to-l from-transparent via-gold/10 to-transparent" />
                       <div className="relative px-4 text-center">

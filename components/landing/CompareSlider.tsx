@@ -25,14 +25,14 @@ export interface CompareMaterial {
 
 /** Bundled villa-Kordan sketch: the "before" state of the landing page. */
 export const VILLA_SKETCH: CompareImage = {
-  src: "/ai-engine/villa-sketch.svg",
-  alt: "کروکی خطی ویلای کنسولی؛ مرحله پیش از رندر در موتور ایده‌پرداز لومنز",
+  src: "/renders/samples/sample-villa-16x9-raw.jpg",
+  alt: "نمای خام و بدون پرداخت ویلای مدرن؛ متریال ساده و نور تخت پیش از رندر نهایی",
 };
 
 /** Bundled villa-Kordan render: the "after" state of the landing page. */
 export const VILLA_RENDER: CompareImage = {
-  src: "/ai-engine/villa-render.svg",
-  alt: "رندر سینمایی ویلای کنسولی در نور طلایی غروب؛ خروجی موتور ایده‌پرداز لومنز",
+  src: "/renders/samples/sample-villa-16x9.jpg",
+  alt: "رندر حرفه‌ای ویلای مدرن در نور گرم غروب با بافت چوب، بازتاب شیشه و محوطه‌سازی؛ خروجی موتور ایده‌پرداز لومنز",
 };
 
 const DEFAULT_MATERIALS: readonly CompareMaterial[] = [
@@ -145,12 +145,12 @@ export default function CompareSlider({
         onPointerUp={stopDragging}
         onPointerLeave={stopDragging}
         onPointerCancel={stopDragging}
-        className={`relative aspect-[3/2] w-full touch-none select-none overflow-hidden rounded-2xl border border-white/10 bg-[#212429] ${
+        className={`relative aspect-[3/2] w-full touch-none select-none overflow-hidden rounded-2xl border border-white/10 bg-[#1F1B18] ${
           dragging ? "cursor-ew-resize" : "cursor-col-resize"
         }`}
       >
         {/* AFTER — cinematic render stage */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#212429]">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#1F1B18]">
           <Image
             src={after.src}
             alt={after.alt}
@@ -161,8 +161,8 @@ export default function CompareSlider({
           />
           <span className="absolute -left-20 top-2 h-56 w-72 rounded-full bg-amber-400/40 blur-3xl mix-blend-screen" />
           <span className="absolute bottom-0 left-1/4 h-44 w-64 rounded-full bg-orange-500/30 blur-3xl mix-blend-screen" />
-          <span className="absolute inset-0 bg-gradient-to-t from-[#212429] via-[#212429]/15 to-[#212429]/40" />
-          <span className="absolute inset-0 bg-gradient-to-l from-[#212429]/55 via-transparent to-[#212429]/25" />
+          <span className="absolute inset-0 bg-gradient-to-t from-[#1F1B18] via-[#1F1B18]/15 to-[#1F1B18]/40" />
+          <span className="absolute inset-0 bg-gradient-to-l from-[#1F1B18]/55 via-transparent to-[#1F1B18]/25" />
         </div>
 
         {/* BEFORE — sketch overlay, revealed from the right */}
@@ -177,12 +177,12 @@ export default function CompareSlider({
             sizes={sizes}
             className="object-cover"
           />
-          <span className="absolute inset-0 bg-[#212429]/25" />
-          <span className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#212429]/85 to-transparent" />
+          <span className="absolute inset-0 bg-[#1F1B18]/25" />
+          <span className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#1F1B18]/85 to-transparent" />
         </div>
 
         {/* AFTER badge */}
-        <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded-full border border-amber-200/25 bg-[#212429]/65 px-3 py-1.5 backdrop-blur-xl">
+        <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded-full border border-amber-200/25 bg-[#1F1B18]/65 px-3 py-1.5 backdrop-blur-xl">
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-300 opacity-70" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-amber-300" />
@@ -193,8 +193,8 @@ export default function CompareSlider({
         </div>
 
         {/* BEFORE badge */}
-        <span className="pointer-events-none absolute right-3 top-3 whitespace-nowrap rounded-full border border-white/15 bg-[#212429]/60 px-3 py-1.5 text-[8px] font-semibold tracking-[0.16em] text-zinc-300 backdrop-blur-xl">
-          BEFORE • SKETCH
+        <span className="pointer-events-none absolute right-3 top-3 whitespace-nowrap rounded-full border border-white/15 bg-[#1F1B18]/60 px-3 py-1.5 text-[8px] font-semibold tracking-[0.16em] text-zinc-300 backdrop-blur-xl">
+          BEFORE • RAW RENDER
         </span>
 
         {/* Material glass panel */}

@@ -9,7 +9,8 @@ import ObjectsExplorer from "@/components/ObjectsExplorer";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
-import { models3d, toPersianDigits } from "@/lib/data";
+import { toPersianDigits } from "@/lib/data";
+import { getModelLibrary } from "@/lib/objects-store";
 
 export const metadata: Metadata = {
   title: "کتابخانه آبجکت‌های سه‌بعدی معماری",
@@ -41,14 +42,18 @@ const features = [
   },
 ];
 
-const freeCount = models3d.filter((model) => model.isFree).length;
+// The catalogue merges admin-uploaded objects (persisted storage) with the
+// curated list, so this page must read it on every request.
+export const dynamic = "force-dynamic";
 
 interface ObjectsPageProps {
   searchParams?: { tag?: string | string[] };
 }
 
-export default function ObjectsPage({ searchParams }: ObjectsPageProps) {
+export default async function ObjectsPage({ searchParams }: ObjectsPageProps) {
   const tag = typeof searchParams?.tag === "string" ? searchParams.tag : null;
+  const library = await getModelLibrary();
+  const freeCount = library.filter((model) => model.isFree).length;
 
   return (
     <>
@@ -58,7 +63,7 @@ export default function ObjectsPage({ searchParams }: ObjectsPageProps) {
         description="مجموعه‌ای از مبلمان، عناصر داخلی و خارجی با UV باز شده و متریال PBR؛ کافی است دانلود کنید و مستقیم در صحنه پروژه قرار دهید."
         image="/renders/object-01.svg"
         badges={[
-          `${toPersianDigits(models3d.length)} آبجکت آماده`,
+          `${toPersianDigits(library.length)} آبجکت آماده`,
           `${toPersianDigits(freeCount)} فایل رایگان`,
           "PBR + UV Ready",
         ]}
@@ -98,7 +103,7 @@ export default function ObjectsPage({ searchParams }: ObjectsPageProps) {
         </Reveal>
 
         <Reveal className="mt-10" delay={120}>
-          <ObjectsExplorer tag={tag} />
+          <ObjectsExplorer tag={tag} models={library} />
         </Reveal>
       </section>
 

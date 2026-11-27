@@ -71,7 +71,7 @@ export const aiKeywords: AiKeyword[] = [
       "چطور می‌توانم بهترین پرامپت‌ها را برای رندرینگ نمای ساختمان در Midjourney بنویسم؟",
     href: "/ai-prompts",
     icon: "sparkles",
-    accent: ["#f2e2a8", "#b58a2b"],
+    accent: ["#EBC3A4", "#b58a2b"],
     match: [
       "پرامپت",
       "پرامپت نویسی",

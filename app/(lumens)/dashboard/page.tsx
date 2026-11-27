@@ -10,7 +10,9 @@ import {
   IconCheck,
   IconCube,
   IconSparkles,
+  IconUpload,
 } from "@/components/Icons";
+import { getAdminAccess } from "@/lib/admin-auth";
 import { authOptions } from "@/lib/auth-options";
 import { formatIranianPhone } from "@/lib/phone";
 import { findUserById } from "@/lib/user-store";
@@ -59,6 +61,19 @@ export default async function DashboardPage() {
   }
 
   const storedUser = await findUserById(session.user.id);
+  const adminAccess = await getAdminAccess();
+  const dashboardLinks =
+    adminAccess.status === "ready"
+      ? [
+          {
+            href: "/admin",
+            title: "افزودن آبجکت",
+            description: "بارگذاری مدل سه‌بعدی جدید در سایت",
+            icon: IconUpload,
+          },
+          ...quickLinks,
+        ]
+      : quickLinks;
   const fullName = storedUser?.fullName ?? session.user.name ?? "کاربر LUMENS";
   const email = storedUser?.email ?? session.user.email ?? "";
   const phone = storedUser?.phone ?? session.user.phone ?? null;
@@ -153,7 +168,7 @@ export default async function DashboardPage() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              {quickLinks.map((link) => {
+              {dashboardLinks.map((link) => {
                 const Icon = link.icon;
                 return (
                   <Link

@@ -1,0 +1,61 @@
+
+> lumens-platform@1.0.0 dev
+> next dev -p 3212
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3212
+  - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 5.9s
+ ○ Compiling /middleware ...
+ ✓ Compiled /middleware in 652ms (131 modules)
+ ○ Compiling / ...
+ ✓ Compiled / in 7.1s (757 modules)
+ GET / 200 in 9495ms
+ GET / 200 in 2120ms
+ ⚠ Cross origin request detected from 127.0.0.1 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ ○ Compiling /icon.svg ...
+ ✓ Compiled /api/auth/[...nextauth] in 1735ms (446 modules)
+ ✓ Compiled (694 modules)
+ GET /icon.svg?8e1bcdce0ca1e724 200 in 3879ms
+ GET /api/auth/session 200 in 4796ms
+ GET /api/auth/session 200 in 166ms
+ ✓ Compiled in 32.4s (771 modules)
+ ✓ Compiled in 7.2s (771 modules)
+ ✓ Compiled in 8.9s (771 modules)
+ ✓ Compiled in 30.3s (771 modules)
+ ✓ Compiled in 18.9s (771 modules)
+ ✓ Compiled in 1626ms (357 modules)
+ ✓ Compiled in 2.4s (357 modules)
+ ✓ Compiled in 2.3s (357 modules)
+ ✓ Compiled in 3s (771 modules)
+ GET / 200 in 4275ms
+ ○ Compiling /api/auth/[...nextauth] ...
+ ✓ Compiled /api/auth/[...nextauth] in 19.4s (664 modules)
+ GET /api/auth/session 200 in 21322ms
+ GET /api/auth/session 200 in 652ms
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 11.6s (760 modules)
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /_next/static/webpack/179ee9f17ab0d57d.webpack.hot-update.json 404 in 6919ms
+ GET / 200 in 3285ms
+ ○ Compiling /api/auth/[...nextauth] ...
+ ✓ Compiled /api/auth/[...nextauth] in 2.2s (448 modules)
+ ✓ Compiled (696 modules)
+ GET /api/auth/session 200 in 6665ms
+ GET /icon.svg?8e1bcdce0ca1e724 200 in 7479ms
+ GET /api/auth/session 200 in 781ms
+ GET / 200 in 2462ms
+ GET /api/auth/session 200 in 201ms
+ GET /api/auth/session 200 in 400ms
+ GET / 200 in 2666ms
+ GET /api/auth/session 200 in 166ms
+ GET /api/auth/session 200 in 79ms
+ GET / 200 in 3396ms
+ GET /api/auth/session 200 in 428ms
+ GET /api/auth/session 200 in 430ms
+ GET / 200 in 1799ms
+ GET /api/auth/session 200 in 164ms
+ GET /api/auth/session 200 in 468ms

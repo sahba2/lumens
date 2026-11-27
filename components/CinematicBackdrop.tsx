@@ -36,7 +36,7 @@ export default function CinematicBackdrop({
       className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`.trim()}
     >
       {/* Base colour grade */}
-      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_78%_-12%,rgba(199,168,91,0.1),transparent_58%),radial-gradient(90%_75%_at_6%_18%,rgba(99,102,241,0.045),transparent_62%),linear-gradient(180deg,#24262a_0%,#212429_46%,#1b1d21_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_78%_-12%,rgba(212,140,101,0.06),transparent_58%),radial-gradient(90%_75%_at_6%_18%,rgba(99,102,241,0.04),transparent_62%),linear-gradient(180deg,#22252a_0%,#1F1B18_46%,#1b1d21_100%)]" />
 
       {/* Looping cinematic backdrop ("hero video") */}
       <div className="hero-video">
@@ -78,20 +78,20 @@ export default function CinematicBackdrop({
       >
         <defs>
           <pattern id="lumens-windows" width="28" height="36" patternUnits="userSpaceOnUse">
-            <rect x="5" y="7" width="4" height="7" fill="#E3CD9A" opacity="0.16" />
-            <rect x="16" y="7" width="4" height="7" fill="#C7A85B" opacity="0.1" />
-            <rect x="5" y="21" width="4" height="7" fill="#E3CD9A" opacity="0.08" />
-            <rect x="16" y="21" width="4" height="7" fill="#C7A85B" opacity="0.07" />
+            <rect x="5" y="7" width="4" height="7" fill="#EBC3A4" opacity="0.16" />
+            <rect x="16" y="7" width="4" height="7" fill="#D48C65" opacity="0.1" />
+            <rect x="5" y="21" width="4" height="7" fill="#EBC3A4" opacity="0.08" />
+            <rect x="16" y="21" width="4" height="7" fill="#D48C65" opacity="0.07" />
           </pattern>
           <radialGradient id="lumens-sun" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#E3CD9A" stopOpacity="0.32" />
-            <stop offset="45%" stopColor="#C7A85B" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#C7A85B" stopOpacity="0" />
+            <stop offset="0%" stopColor="#EBC3A4" stopOpacity="0.32" />
+            <stop offset="45%" stopColor="#D48C65" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#D48C65" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="lumens-haze" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#C7A85B" stopOpacity="0" />
-            <stop offset="70%" stopColor="#C7A85B" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#C7A85B" stopOpacity="0.28" />
+            <stop offset="0%" stopColor="#D48C65" stopOpacity="0" />
+            <stop offset="70%" stopColor="#D48C65" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#D48C65" stopOpacity="0.28" />
           </linearGradient>
         </defs>
 
@@ -116,7 +116,7 @@ export default function CinematicBackdrop({
         />
 
         {/* Gold architectural rim lights */}
-        <g stroke="#C7A85B" strokeOpacity="0.18" strokeWidth="1">
+        <g stroke="#D48C65" strokeOpacity="0.18" strokeWidth="1">
           <path d="M198 446v274M282 458v262M366 396v324M470 540v180M596 470v250M726 420v300M866 508v212M1006 424v296M1150 468v252M1276 520v200" />
           <path d="M0 640h1440" strokeOpacity="0.08" />
         </g>

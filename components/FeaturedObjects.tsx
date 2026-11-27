@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 
 import { models3d, toPersianDigits } from "@/lib/data";
 import { BLUR_DATA_URL, imageOf } from "@/lib/images";
+import { downloadModel } from "@/lib/model-download";
 import type { Model3D } from "@/lib/types";
 import { IconCheck, IconDownload } from "./Icons";
 import Modal from "./Modal";
@@ -23,15 +24,13 @@ export default function FeaturedObjects({ count = 3 }: { count?: number }) {
   );
 
   const handleDownload = (model: Model3D) => {
-    setToast(`دانلود «${model.title}» آغاز شد`);
-    window.setTimeout(() => setToast(""), 2600);
-
-    const anchor = document.createElement("a");
-    anchor.href = imageOf(model.id);
-    anchor.download = `lumens-${model.id}.svg`;
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
+    const started = downloadModel(model);
+    setToast(
+      started
+        ? `دانلود «${model.title}» آغاز شد`
+        : `فایل «${model.title}» هنوز برای دانلود بارگذاری نشده است`,
+    );
+    window.setTimeout(() => setToast(""), 3600);
   };
 
   return (
@@ -92,7 +91,17 @@ export default function FeaturedObjects({ count = 3 }: { count?: number }) {
               </ul>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <button type="button" onClick={() => handleDownload(active)} className="btn-primary">
+                <button
+                  type="button"
+                  onClick={() => handleDownload(active)}
+                  disabled={!active.downloadUrl}
+                  title={
+                    active.downloadUrl
+                      ? "دانلود فایل سه‌بعدی"
+                      : "فایل این آبجکت هنوز آپلود نشده است"
+                  }
+                  className="btn-primary disabled:cursor-not-allowed disabled:opacity-50"
+                >
                   <IconDownload className="h-4 w-4" />
                   دانلود رایگان
                 </button>

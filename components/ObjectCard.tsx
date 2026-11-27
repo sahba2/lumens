@@ -15,7 +15,8 @@ interface ObjectCardProps {
 
 /** Render-quality preview card for a 3D object, inspired by 3d4dl listings. */
 export default function ObjectCard({ model, onView, onDownload, priority = false }: ObjectCardProps) {
-  const image = imageOf(model.id);
+  const image = model.thumbnailUrl ?? imageOf(model.id);
+  const hasArchive = Boolean(model.downloadUrl);
 
   return (
     <article className="glow-card group flex h-full flex-col overflow-hidden">
@@ -33,6 +34,7 @@ export default function ObjectCard({ model, onView, onDownload, priority = false
           placeholder="blur"
           blurDataURL={BLUR_DATA_URL}
           priority={priority}
+          unoptimized={Boolean(model.thumbnailUrl)}
           className="object-cover transition-transform duration-700 ease-cinema group-hover:scale-105"
         />
 
@@ -97,7 +99,9 @@ export default function ObjectCard({ model, onView, onDownload, priority = false
             <button
               type="button"
               onClick={() => onDownload(model)}
-              className="btn-primary px-4 py-2 text-xs"
+              disabled={!hasArchive}
+              title={hasArchive ? "دانلود فایل سه‌بعدی" : "فایل این آبجکت هنوز آپلود نشده است"}
+              className="btn-primary px-4 py-2 text-xs disabled:cursor-not-allowed disabled:opacity-50"
             >
               <IconDownload className="h-3.5 w-3.5" />
               دانلود
